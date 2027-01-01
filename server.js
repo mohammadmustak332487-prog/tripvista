@@ -27,6 +27,9 @@ const PORT = Number(process.env.PORT || 10000);
 app.set('trust proxy', 1);
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: false
+}));
+  
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
