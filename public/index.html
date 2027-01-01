@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0c"><title>TripVista | Curated Journeys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="/style.css"></head><body>
+<header class="top"><a class="brand" href="#" onclick="home();return false">✦ TRIPVISTA</a><nav id="nav"></nav></header>
+<main id="app">
+<section class="hero"><div><span class="eyebrow">EXCLUSIVE EXPERIENCES · TIMELESS MEMORIES</span><h1>Discover the world<br><em>in exceptional style.</em></h1><p>Thoughtfully curated journeys, remarkable destinations and seamless travel planning. Your next unforgettable escape begins with TripVista.</p><button onclick="showTrips()">Explore Destinations&nbsp; →</button></div></section>
+<section class="wrap"><div class="section-head"><div><small>THE WORLD AWAITS</small><h2>Featured Journeys</h2></div></div><div id="trips" class="cards"></div></section>
+</main>
+<div id="modal" class="modal hidden" style="display:none"><div class="modal-card"><button type="button" class="x" aria-label="Close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div><script src="/app.js"></script></body></html>
