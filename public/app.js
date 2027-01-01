@@ -4,7 +4,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function api(url,opts={}){const h={...(opts.headers||{})};if(token)h.Authorization='Bearer '+token;if(!(opts.body instanceof FormData)&&opts.body)h['Content-Type']='application/json';const r=await fetch(url,{...opts,headers:h});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'Request failed');return d}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 function closeModal(){const m=document.getElementById('modal');if(!m)return;m.classList.add('hidden');m.style.display='none';}
-function modal(html){$('modalBody').innerHTML=html;$('modal').classList.remove('hidden')}
+function modal(html){
+  const m=$('modal');
+  $('modalBody').innerHTML=html;
+  m.classList.remove('hidden');
+  m.style.display='grid';
+}
 async function boot(){try{if(token){const d=await api('/api/me');me=d.user}}catch{token='';localStorage.removeItem('tv_token')}nav();home()}
 function nav(){const n=$('nav');if(!me)n.innerHTML=`<button class="secondary" onclick="authForm('login')">Login</button><button onclick="authForm('register')">Register</button><button class="secondary" onclick="authForm('admin')">Admin</button>`;else n.innerHTML=`<span class="small">Hi, ${esc(me.name)}</span><button onclick="${me.role==='admin'?'adminHome()':'customerHome()'}">Dashboard</button><button class="secondary" onclick="logout()">Logout</button>`}
 function logout(){token='';me=null;localStorage.removeItem('tv_token');nav();home()}
